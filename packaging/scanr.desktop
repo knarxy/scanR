@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=scanR
+GenericName=Scanner
+GenericName[de]=Scannen
+Comment=Scan documents and save them as PDF
+Comment[de]=Dokumente scannen und als PDF speichern
+Exec=scanr
+Icon=scanr
+Terminal=false
+StartupNotify=true
+Categories=Qt;KDE;Graphics;Scanning;
+Keywords=scan;scanner;pdf;ocr;document;
+Keywords[de]=scannen;Scanner;pdf;Texterkennung;Dokument;

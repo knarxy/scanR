@@ -1,0 +1,17 @@
+[package]
+name = "scanr-core"
+description = "Scan engine of scanR: SANE access, streaming image pipeline, PDF and OCR"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+flate2 = "1"
+png = "0.18"
+
+[build-dependencies]
+cc = "1"
+
+[[bin]]
+name = "scanr-cli"
+path = "src/bin/scanr-cli.rs"
