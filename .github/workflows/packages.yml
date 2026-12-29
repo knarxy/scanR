@@ -1,0 +1,61 @@
+# Tests scanR and builds the packages for every change. A tag like v0.1.0 also publishes them as a release.
+name: Packages
+
+on:
+  push:
+    branches: [main, "packages/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: fedora-44, image: "registry.fedoraproject.org/fedora:44" }
+          - { name: fedora-45, image: "registry.fedoraproject.org/fedora:45" }
+          - { name: debian-13, image: "docker.io/library/debian:13" }
+          - { name: ubuntu-26.04, image: "docker.io/library/ubuntu:26.04" }
+          - { name: arch, image: "docker.io/library/archlinux:latest" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test and build
+        run: docker run --rm -v "$PWD:/src" -w /src "${{ matrix.image }}" packaging/build-package.sh
+      - name: Install and start in a fresh system
+        run: docker run --rm -v "$PWD:/src" -w /src "${{ matrix.image }}" packaging/check-package.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: packages/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: The tag has to match the version of the program
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+      - uses: actions/download-artifact@v8
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" packages/* --title "scanR ${GITHUB_REF_NAME#v}" --notes-file packaging/release-notes.md

@@ -8,7 +8,7 @@ mod scanner_backend;
 
 use scanr_core::document::Session;
 use scanr_core::pipeline::SharedPreview;
-use std::ffi::{CString, c_char, c_int};
+use std::ffi::{CStr, CString, c_char, c_int};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, OnceLock};
@@ -23,10 +23,15 @@ fn work_folder() -> &'static Path {
     WORK_FOLDER.get().expect("set at the start of main")
 }
 
+const VERSION: &CStr = match CStr::from_bytes_with_nul(concat!(env!("CARGO_PKG_VERSION"), "\0").as_bytes()) {
+    Ok(version) => version,
+    Err(_) => unreachable!(),
+};
+
 const COLORS: &str = include_str!("../data/neutral.colors");
 
 unsafe extern "C" {
-    fn scanr_run_application(argc: c_int, argv: *mut *mut c_char, scheme: *const c_char) -> c_int;
+    fn scanr_run_application(argc: c_int, argv: *mut *mut c_char, version: *const c_char, scheme: *const c_char) -> c_int;
 }
 
 fn user_folder(variable: &str, fallback: &str) -> PathBuf {
@@ -64,7 +69,7 @@ fn main() {
     // Qt keeps pointers to the arguments, so they have to outlive the application.
     let arguments: Vec<CString> = std::env::args_os().filter_map(|a| CString::new(a.into_vec()).ok()).collect();
     let mut pointers: Vec<*mut c_char> = arguments.iter().map(|a| a.as_ptr().cast_mut()).chain([std::ptr::null_mut()]).collect();
-    let code = unsafe { scanr_run_application(arguments.len() as c_int, pointers.as_mut_ptr(), scheme.as_ptr()) };
+    let code = unsafe { scanr_run_application(arguments.len() as c_int, pointers.as_mut_ptr(), VERSION.as_ptr(), scheme.as_ptr()) };
     drop(session);
     std::process::exit(code);
 }

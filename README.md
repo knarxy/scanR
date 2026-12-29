@@ -49,6 +49,27 @@ window is made with Kirigami and connected to Rust through CXX-Qt.
 
 ## Install
 
+Download the package for your system from the [latest release](https://github.com/knarxy/scanR/releases/latest)
+and install it. Everything else it needs is installed along with it.
+
+| System | Install the downloaded package |
+| --- | --- |
+| Fedora 44, 45 | `sudo dnf install ./scanr-fedora-45.x86_64.rpm` |
+| Debian 13 | `sudo apt install ./scanr-debian-13.amd64.deb` |
+| Ubuntu and Kubuntu 26.04 | `sudo apt install ./scanr-ubuntu-26.04.amd64.deb` |
+| Arch Linux, CachyOS and others based on Arch | `sudo pacman -U scanr-arch.x86_64.pkg.tar.zst` |
+
+The packages are for 64-bit Intel and AMD processors. GitHub builds and tests them from the source code in this
+repository. They do not update themselves, so look here for new versions.
+
+SteamOS: its system folders are read-only and replaced with every system update, so the package for Arch does not
+last there.
+
+Text recognition needs Tesseract and the data for your languages, for example `tesseract-langpack-deu` on Fedora,
+`tesseract-ocr-deu` on Debian and Ubuntu or `tesseract-data-deu` on Arch.
+
+### Build it yourself
+
 On Fedora, install the packages needed to build:
 
     sudo dnf install rust cargo mold gcc-c++ sane-backends-devel libjpeg-turbo-devel \
@@ -59,8 +80,7 @@ Then, without root:
     ./install.sh          # build and install to ~/.local
     ./install.sh remove   # remove it again
 
-Text recognition needs Tesseract and its language data, for example
-`sudo dnf install tesseract tesseract-langpack-eng`.
+`packaging/build-package.sh` builds the packages. It lists what other systems need.
 
 ## Good to know
 

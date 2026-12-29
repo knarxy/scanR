@@ -1,0 +1,18 @@
+# Used by build-package.sh, which has already built the program and put all files into $stage.
+pkgname=scanr
+pkgver=$app_version
+pkgrel=1
+pkgdesc="Small, fast document scanner for KDE Plasma"
+arch=(x86_64)
+url="https://github.com/knarxy/scanR"
+license=(GPL-3.0-or-later LGPL-3.0-or-later)
+depends=(gcc-libs glibc hicolor-icon-theme kirigami libjpeg-turbo qqc2-desktop-style qt6-base qt6-declarative qt6-svg sane)
+optdepends=('breeze: the intended look outside of Plasma'
+            'qt6-wayland: run without XWayland'
+            'tesseract: text recognition'
+            'tesseract-data-eng: text recognition for English')
+options=(!strip !debug)
+
+package() {
+    cp -a "$stage/." "$pkgdir"
+}

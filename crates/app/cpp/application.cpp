@@ -10,6 +10,7 @@
 #include <QSettings>
 #include <QStyleFactory>
 #include <QTranslator>
+#include <QUrl>
 
 namespace
 {
@@ -44,12 +45,12 @@ QPalette paletteFrom(const QString &path)
 }
 }
 
-extern "C" int scanr_run_application(int argc, char **argv, const char *schemePath)
+extern "C" int scanr_run_application(int argc, char **argv, const char *version, const char *schemePath)
 {
     QApplication app(argc, argv);
     QApplication::setOrganizationName(QStringLiteral("scanR"));
     QApplication::setApplicationName(QStringLiteral("scanR"));
-    QApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QApplication::setApplicationVersion(QString::fromUtf8(version));
     QGuiApplication::setDesktopFileName(QStringLiteral("scanr"));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/scanr/icons/scanr.svg")));
 
@@ -72,6 +73,6 @@ extern "C" int scanr_run_application(int argc, char **argv, const char *schemePa
     QQmlApplicationEngine engine;
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-    engine.loadFromModule("org.scanr", "Main");
+    engine.load(QUrl(QStringLiteral("qrc:/scanr/qml/Main.qml")));
     return QApplication::exec();
 }

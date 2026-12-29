@@ -13,11 +13,14 @@ fn files(folder: &str, extension: &str) -> Vec<String> {
     found
 }
 
-/// Lists the icons and translations as Qt resources below `:/scanr/`.
+/// Lists the interface, icons and translations as Qt resources below `:/scanr/`.
+///
+/// The QML files are not given to [`QmlModule`], because it would compile them to code that only runs with the
+/// exact minor version of Qt it was built with. This way the program survives updates of Qt.
 fn resources() -> String {
     let root = std::env::var("CARGO_MANIFEST_DIR").unwrap();
     let mut entries = String::new();
-    for file in files("icons", "svg").into_iter().chain(files("i18n", "qm")) {
+    for file in [files("qml", "qml"), files("icons", "svg"), files("i18n", "qm")].concat() {
         println!("cargo:rerun-if-changed={file}");
         entries += &format!("<file alias=\"{file}\">{root}/{file}</file>\n");
     }
@@ -28,7 +31,7 @@ fn resources() -> String {
 
 fn main() {
     println!("cargo:rerun-if-changed=cpp/application.cpp");
-    CxxQtBuilder::new_qml_module(QmlModule::new("org.scanr").qml_files(files("qml", "qml")))
+    CxxQtBuilder::new_qml_module(QmlModule::new("org.scanr"))
         .qt_module("Quick")
         .qt_module("QuickControls2")
         .qt_module("Widgets")
