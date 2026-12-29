@@ -1,6 +1,23 @@
-# scanR
+<p align="center">
+  <img src="crates/app/icons/scanr.svg" width="112" height="112" alt="">
+</p>
 
-A small, fast document scanner for KDE Plasma, written in Rust.
+<h1 align="center">scanR</h1>
+
+<p align="center">A small, fast document scanner for KDE Plasma, written in Rust.</p>
+
+<p align="center">
+  <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Rust-2024_edition-b7410e?logo=rust" alt="Rust, 2024 edition"></a>
+  <a href="https://kde.org/plasma-desktop/"><img src="https://img.shields.io/badge/KDE_Plasma-6-1d99f3?logo=kdeplasma&amp;logoColor=white" alt="KDE Plasma 6"></a>
+  <a href="https://develop.kde.org/frameworks/kirigami/"><img src="https://img.shields.io/badge/Qt_6-Kirigami-41cd52?logo=qt&amp;logoColor=white" alt="Qt 6 with Kirigami"></a>
+  <a href="http://www.sane-project.org"><img src="https://img.shields.io/badge/Scanners-SANE-555" alt="Scanners through SANE"></a>
+  <a href="https://github.com/tesseract-ocr/tesseract"><img src="https://img.shields.io/badge/OCR-Tesseract-555" alt="Text recognition with Tesseract"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-555" alt="License: GPL-3.0-or-later"></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshot.png" width="900" alt="The scanR window: four scanned pages in the list on the left, the first one large on the right">
+</p>
 
 scanR scans paper documents and saves them as PDF. It covers what Skanpage is mostly used for, but stays
 responsive while scanning and needs far less memory and processor time.
